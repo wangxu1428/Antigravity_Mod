@@ -38,7 +38,7 @@
 - **只做插件平台。** 本仓库发行 Antigravity 的外置插件平台（插件宿主、补丁注入工具、安装与还原脚本）和插件源码。**不发行任何官方或修改版 Antigravity 可执行文件**，也不发行 `.exe`、`.dll`、`.pak`、`app.asar`、`node_modules`。
 - **更新不覆盖用户数据。** `UserData/`、`plugins/config.json`、`plugins/state/`、`plugins/packages/` 属于用户。任何平台或插件更新都不得覆盖或删除这些内容。
 - **小更新原地可用，大更新可要求重新下载。** PATCH / MINOR 版本必须让平台原地继续可用；MAJOR 版本可以要求重新下载平台，但仍不得覆盖或删除用户数据（见 [`docs/versioning.md`](versioning.md)）。
-- **许可证。** 平台以 MIT 授权（根目录 `LICENSE`，Copyright (c) 2026 wangxu1428）。每个插件自选许可证，记录在插件索引的 `license` 字段。
+- **许可证。** 平台当前以 [非商用许可证（Non-Commercial · All Commercial Rights Reserved）](../LICENSE) 授权（Copyright (c) 2026 wangxu1428；2026-12-13 由原 MIT 变更为免费非商用）。每个插件自选许可证，记录在插件索引的 `license` 字段。
 - **非官方声明。** 本项目为非官方项目，与 Antigravity 的制作者没有关联，未获其认可或背书，且不包含、不分发任何 Antigravity 官方程序文件。
 
 ## 2. 目录结构（`main` @ `a8e9c19` 实际内容，共 57 个跟踪文件）

@@ -1,5 +1,9 @@
 # Antigravity_Mod (AGM Plugin Platform v2.1.0)
 
+![Platform](https://img.shields.io/badge/Platform-v2.1.0-2ea44f?style=flat-square) ![Target](https://img.shields.io/badge/Antigravity%20IDE-2.32.1%20%7C%202.33.0-0969da?style=flat-square) ![License](https://img.shields.io/badge/License-Non--Commercial-orange?style=flat-square) [![CI](https://github.com/wangxu1428/Antigravity_Mod/actions/workflows/test.yml/badge.svg)](https://github.com/wangxu1428/Antigravity_Mod/actions/workflows/test.yml)
+
+> **快速导航**：[安装指南](docs/INSTALL.md) · [v2.1.0 发布说明](docs/RELEASE_NOTES_2.1.0.md) · [架构设计](docs/ARCHITECTURE.md) · [技术白皮书](docs/WHITEPAPER.md) · [插件开发指南](docs/PLUGIN_DEV_GUIDE.md) · [变更记录](CHANGELOG.md) · [贡献说明](CONTRIBUTING.md) · [非商用协议](LICENSE)
+
 **Antigravity 独立插件平台、深度中文化引擎与非破坏式重铸工具箱**  
 *A non-invasive external plugin host, Web Worker sandbox gateway, deep localization engine, and portable repatch toolkit for Antigravity IDE.*
 
@@ -24,7 +28,7 @@
 ```text
 Antigravity_Mod/
 ├── README.md                                  # 项目说明与数据隔离规范
-├── LICENSE                                    # MIT 开源许可证（平台，Copyright (c) 2026 wangxu1428；插件自选许可证）
+├── LICENSE                                    # 非商用许可证（Non-Commercial · All Commercial Rights Reserved，Copyright (c) 2026 wangxu1428；插件自选许可证）
 ├── CHANGELOG.md                               # 变更记录
 ├── CONTRIBUTING.md                            # 贡献说明
 ├── .gitignore                                 # 排除官方二进制与用户运行态数据保护区

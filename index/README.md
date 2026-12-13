@@ -25,7 +25,7 @@
 
 `platformCompatibility` 比较的是平台版本（标签 `platform-vX.Y.Z` 中的 `X.Y.Z`），使用 [node-semver](https://github.com/npm/node-semver) 范围语法，例如 `>=2.1.0 <3.0.0`。它不是 Antigravity 官方程序的版本号。
 
-可选字段 `license`：记录该插件自己的许可证，不填写并不表示采用平台的 MIT 许可证。示例条目为 `MIT`。
+可选字段 `license`：记录该插件自己的许可证，不填写并不表示采用平台的非商用许可证（见根目录 `LICENSE`）。示例条目为 `MIT`。
 
 可选字段 `example`：正式条目不得为 `true`。示范条目必须为 `true`，安装器必须忽略。
 

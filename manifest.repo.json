@@ -93,8 +93,8 @@
         },
         {
             "path": "docs/Full_Handover.md",
-            "size": 26714,
-            "sha256": "6925B4F09BACCCF35D65A90FBF91304B2212F26A16C54B958C46666B09A34938"
+            "size": 26830,
+            "sha256": "C6684AA4E964261D5A896261C500924BA685870DCD53211333786BE55652E5AF"
         },
         {
             "path": "docs/INSTALL.md",
@@ -108,8 +108,8 @@
         },
         {
             "path": "docs/RELEASE_NOTES_2.1.0.md",
-            "size": 8235,
-            "sha256": "A69247E94A17D2BCE76B4D4D06E7045D09ACD2757FA573EEB47D9B6828C57A76"
+            "size": 8354,
+            "sha256": "919087FE73A61AD1C8F01245C4EEE7C7C4E48779F6759DD449E5F48C81A13118"
         },
         {
             "path": "docs/SECURITY_AUDIT_IPC_SEC_01.md",
@@ -123,8 +123,8 @@
         },
         {
             "path": "LICENSE",
-            "size": 1067,
-            "sha256": "4040FB5EA806B111F2CB9103B22D5ECB1C505A99E651AD374C5E525F5C513D95"
+            "size": 1749,
+            "sha256": "48E5545ECF843C28E73D53BE386823971A2D59F91F6FE1CA833DF81FE9E06EB3"
         },
         {
             "path": "platform/mod_kit/agm_locks.js",
@@ -283,8 +283,8 @@
         },
         {
             "path": "README.md",
-            "size": 11809,
-            "sha256": "A9A8566656379D360D8C1888AC45E91746943DA4764AFD0164A5674CEEB4692B"
+            "size": 12872,
+            "sha256": "4199152D3A68B5CD333446E4C1476677606B8B7258EF83CB9FD1BAF777CA37BD"
         },
         {
             "path": "platform/scripts/install-or-update.ps1",
