@@ -142,6 +142,6 @@ set AGM_DEBUG_PORT=9224
 
 ## 许可证
 
-插件平台以 [MIT 许可证](LICENSE) 授权。每个插件可以自选许可证，并应记录在插件索引的 `license` 字段中（建议使用 SPDX 标识符）。
+插件平台以 **[非商用许可证（Non-Commercial · All Commercial Rights Reserved）](LICENSE)** 授权：个人与非商业用途免费，**严禁一切形式的商业售卖、付费打包、去署名换皮及未经授权的魔改再分发**，非官方魔改版本不提供售后。每个插件可以自选许可证，并应记录在插件索引的 `license` 字段中（建议使用 SPDX 标识符）。
 
 本项目为非官方项目，与 Antigravity 的制作者没有关联，亦未获其认可或背书，且不包含、不分发任何 Antigravity 官方程序文件。 This project is unofficial, not affiliated with or endorsed by the makers of Antigravity, and does not include or distribute any official Antigravity program files.
