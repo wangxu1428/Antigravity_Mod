@@ -12,7 +12,7 @@
 
 > 以下为 `main` @ `d9dad3f` 之后截至 `AGM-PR8-HARDENING-R3`（分支 `dev/release-hardening-01`）的最新进展摘要；下文第 1–7 节仍**完整原样保留** `RELEASE_AUDIT_01`（`a8e9c19`）的历史审计记录供对照追溯。
 
-- **当前基线与发行状态**：`main` 已合入 PR #5（CI `offline-tests`）、PR #6（本交接文档）与 PR #7（安装/发布文档、脚本去初稿化、基线 `d9dad3f`），标签 **`platform-v2.1.0`** 指向 `d9dad3f`（Pre-release）；尚未发布正式稳定版，也尚未发布独立插件版本。PR #8（`dev/release-hardening-01`，R3 代码/测试提交 `5a24044` 及本轮文档/清单对齐提交，本地尚未推送远端）正在修复 Work 独立审计发现的发行阻断项。
+- **当前基线与发行状态**：`main` 已合入 PR #5（CI `offline-tests`）、PR #6（本交接文档）、PR #7（安装/发布文档、脚本去初稿化、基线 `d9dad3f`）、PR #8（发行加固 R3）、PR #9（加固跟进与 i18n 修复）、PR #10（2.33.0 兼容与 IPC 安全加固）、PR #11（verify-agm 技能）与 2026-12-13 许可证切换提交（`0494a5c`、`1ca2b6e`、`b9616e1`）；当前预发布标签为 **`platform-v2.1.1`**（Pre-release，指向 `main` 最新提交），`platform-v2.1.0` 发布时指向 `d9dad3f`、于 2026-12-13 为许可证切换重新指向 `b9616e1`；尚未发布正式稳定版，也尚未发布独立插件版本。
 - **PR #8（Round 1–3）核心加固内容**：
   1. **P0 原子替换与异常恢复（[`platform/mod_kit/repatch.ps1`](../platform/mod_kit/repatch.ps1)、[`platform/scripts/restore-official.ps1`](../platform/scripts/restore-official.ps1)）**：移除 `Move-Item`，改用同卷暂存 + `[System.IO.File]::Replace` 并校验替换后 SHA256；替换抛错后**绝不凭异常类型推断原文件未变化**，而是先实测核验目标状态与恢复材料完整性，再决定是否清理快照；目标被锁/不可读时保留全部可信恢复材料并报告 `UNKNOWN/NEEDS_RECOVERY`（`exit 10`）；可安全回滚场景以同卷暂存 + `File.Replace` 原子恢复并二次校验 SHA256（`RECOVERED_AUTO`）；回滚再次失败时进入 `FAILED_NEEDS_MANUAL_RECOVERY`（`exit 11`），绝不清理唯一可用备份。默认官方白名单严格锁定 Antigravity `2.32.1` 纯净底座 `5B493943E67E500638555315594D5B1ACBC7A02E6DAC3C786651921C1EE8519F`（旧版预置汉化包 `98A4308C...` 为旧改装基准，严禁视为官方原版），缺失或污染 `.bak` 一律报警 `exit 4`。
   2. **P0 `app.asar.unpacked` 目录状态机与 `finally` 物理保留（`repatch.ps1`）**：目录互换全程追踪显式状态（`NOT_STARTED -> ORIG_MOVED_TO_BACKUP -> NEW_MOVED_IN -> VERIFIED_NEW`），兼容 `>260` 字符长路径；新目录迁移或后置校验失败优先把 `app.asar.unpacked.orig_bak` 移回原位并联动回滚 `app.asar`；`finally` 物理守卫严禁在恢复未完成时删除仍含唯一恢复材料的 `.agm_repatch_tmp_*` 目录，确保不出现未经报告的不一致状态，失败时输出可执行人工恢复命令。
@@ -233,3 +233,4 @@ docs/
   1. **真实远端 SSH Host E2E**：**NOT RUN**（本机无 Linux `sshd` / WSL / Docker 测试宿主机；构造的 SSH 窗口及 `windowBackends` 全部 3 条隔离路径已实机通过）。
   2. **`/workspace/agm/`**：**BLOCKED**（仅存在于云端 Linux 盒子）。
   3. **`main` 合并、Tag 与公开发版**：仍待项目负责人最终批准后执行。
+

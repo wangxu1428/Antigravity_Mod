@@ -80,7 +80,7 @@
    - 规格要求的“插件发现、安装、启停、生命周期、配置、权限校验、错误隔离、卸载”以及“真实可操作的插件中心（已安装/插件仓库/设置 + Schema 配置详情页）”，**完全无需推翻或重写既有路线**。
 2. **零破坏增量演进路径**：
    - **`app.asar` 薄插座层**：保留全部 6 个既有 `hakimi:*` IPC 通道与 `window.hakimiHost` 方法、保留 `window.HakimiPluginHost.register` 同步兼容契约、保留 `AGM_UPDATE_LOCK` 与 `AGM_SIDECAR_REAPER`，仅在 `registerHakimiIpcHandlers()` 中增量补充 7 个严格限制在 `C:\Antigravity_Mod\plugins\` 目录内的文件/包管理与状态读写原语，并为 Hakimi 补丁锚点补齐与 `agm_locks.js` 一致的“锚点缺失即失败退出（exit 2）”强校验。
-   - **外部插件宿主层（`asar` 之外）**：新增顶层 `C:\Antigravity_Mod\plugins\agm-plugin-host.js`（由既有加载器自动作为首个脚本加载），在渲染进程内原地升级 `window.HakimiPluginHost` 至 `v2.0.0`，统一接管传统主世界插件（`hakimi-i18n`、`ai-sidedock`）与新式沙箱包插件（`plugins\packages\<id>\` + `plugins\repo\<id>\`）的生命周期、Web Worker 沙箱隔离、权限网关拦截、Schema 表单校验与插件中心 UI。
+   - **外部插件宿主层（`asar` 之外）**：新增顶层 `C:\Antigravity_Mod\plugins\agm-plugin-host.js`（由既有加载器自动作为首个脚本加载），在渲染进程内原地升级 `window.HakimiPluginHost` 至 `v2.1.0`，统一接管传统主世界插件（`hakimi-i18n`、`ai-sidedock`）与新式沙箱包插件（`plugins\packages\<id>\` + `plugins\repo\<id>\`）的生命周期、Web Worker 沙箱隔离、权限网关拦截、Schema 表单校验与插件中心 UI。
 
 ---
 
@@ -149,7 +149,7 @@ return files
 ### 3(b) 外部插件宿主设计（`C:\Antigravity_Mod\plugins\agm-plugin-host.js`）
 
 `agm-plugin-host.js` 位于 `app.asar` 之外（`C:\Antigravity_Mod\plugins\agm-plugin-host.js`），由既有加载器自动注入，承担以下 6 项核心职责：
-1. **宿主总线原地升级（`HakimiPluginHost v2.0.0`）**：
+1. **宿主总线原地升级（`HakimiPluginHost v2.1.0`）**：
    - 保持 `window.HakimiPluginHost.config`、`window.HakimiPluginHost.plugins`、`register(name, pluginObj)`、`reloadPlugins()`、`reload()` 完全向后兼容。
    - 扩展标准宿主方法：`discoverAll()`、`installPlugin(id)`、`uninstallPlugin(id)`、`enablePlugin(id)`、`disablePlugin(id)`、`reloadPlugin(id)`、`invokePlugin(id, actionId, payload)`、`getPluginConfig(id)`、`savePluginConfig(id, values)`、`resetPluginConfig(id)`、`getPluginLogs(id)`、`clearPluginLogs(id)`、`openPluginCenter(tab, pluginId)`。
 2. **传统主世界插件适配器（Legacy Adapter）**：
@@ -362,7 +362,7 @@ stateDiagram-v2
    - **本地仓库列表**：支持搜索过滤与 `刷新本地源 (#agm-pc-refresh-repo)` 按钮；展示 `plugins\repo\<id>\manifest.json` 下发现的所有插件包（名称、ID、作者、版本、兼容性检查结果、权限标签、简介）。
    - **真实操作按钮**：未安装时显示 **`安装 (`data-action="install-plugin" data-plugin-id="<id>"`)`**；已安装时显示 **`已安装 (打开详情)`** 与 **`卸载`** 按钮。
 3. **页签三：设置 (`data-pc-tab="settings"`)**
-   - **宿主环境真实信息面板**：展示 `HakimiPluginHost v2.0.0`、应用版本 (`hostInfo.appVersion`)、Electron/Node 版本、已安装目录 (`C:\Antigravity_Mod\plugins\packages`)、本地仓库目录 (`C:\Antigravity_Mod\plugins\repo`)、远程仓库状态 (`未接入`)。
+   - **宿主环境真实信息面板**：展示 `HakimiPluginHost v2.1.0`、应用版本 (`hostInfo.appVersion`)、Electron/Node 版本、已安装目录 (`C:\Antigravity_Mod\plugins\packages`)、本地仓库目录 (`C:\Antigravity_Mod\plugins\repo`)、远程仓库状态 (`未接入`)。
    - **宿主可配置参数表单（持久化至 `plugins\state\registry.json`）**：
      - `沙箱执行超时阈值 (ms)`（数字输入，`500` ~ `15000`，默认 `2500`）
      - `安装后自动启用插件`（开关，默认 `false`）
@@ -484,3 +484,4 @@ stateDiagram-v2
 | 3 | **内容安全策略 (CSP) 阻止 `Blob` Web Worker 创建** | 中 | 在 `agm-plugin-host.js` 中优先使用 `new Worker(URL.createObjectURL(new Blob([code])))`；同时在 `patch.js` 的 `configureHakimiSession` 中确保本地 Hub 页面 CSP（若有 `worker-src` / `script-src`）允许 `blob:`，并在 Worker 构造外层提供带超时隔离的受控沙箱降级兜底，确保无论 CSP 如何配置均能 100% 隔离执行。 |
 | 4 | **`Start-Process -RedirectStandardOutput` 启动客户端导致 0 顶层窗口及管道挂起** | 高 | 自动化脚本严禁对 `Antigravity.exe` 使用 `-RedirectStandardOutput`；统一使用普通窗口启动，退出时调用 `CloseMainWindow()` 并由内置 `AGM_SIDECAR_REAPER` 自动清理会话级 sidecar。 |
 | 5 | **插件包通过相对路径 `..` 或符号链接越界读写 `plugins\` 以外文件** | 高 | 所有新增 IPC 通道强制使用 `SAFE_ID_RE` + `resolveConfined(getPluginsDir(), ...)` + `fs.lstatSync`（拒绝 symlink/junction），任何越界参数直接抛出异常拒绝。 |
+

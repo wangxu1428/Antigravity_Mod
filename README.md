@@ -64,7 +64,15 @@ Antigravity_Mod/
 │   ├── test_host_unit.js                      #   宿主 SemVer / Manifest / Schema / 权限网关单测
 │   ├── test_update_lock.js                    #   自动更新锁离线注入与拦截单测 (UL1-UL7)
 │   ├── test_reaper_unit.js                    #   Sidecar 进程收割器离线单测 (RU1-RU16)
-│   └── fixtures/agm-fault-probe/              #   异常抛错与死循环超时隔离测试探针
+│   ├── test_compat_233_unit.js                #   Antigravity 2.33.0 补丁锚点与白名单兼容单测
+│   ├── test_compat_versions_unit.js           #   双版本兼容判定单测
+│   ├── test_fault_injection.js                #   故障注入与隔离单测
+│   ├── test_i18n_teardown_unit.js             #   hakimi-i18n 热重载卸载还原单测 (IT1-IT6)
+│   ├── test_ipc_sec_unit.js                   #   IPC 调用方授权门禁单测
+│   ├── test_manifest_integrity.js             #   manifest 完整性校验单测
+│   ├── test_repatch_unit.js                   #   repatch 原子替换与回滚单测 (RP1-RP7)
+│   ├── test_updater_auth_unit.js              #   updater 认证适配单测
+│   └── fixtures/                              #   测试夹具（含 agm-fault-probe 异常探针）
 ├── docs/                                      # 安装手册、发布说明、架构文档与开发指南
 │   ├── INSTALL.md                             #   安装、升级、官方还原与版本回滚指南（含 AI 助手护栏）
 │   ├── RELEASE_NOTES_2.1.0.md                 #   v2.1.0 发布说明、实测验证状态与已知问题
@@ -149,3 +157,4 @@ set AGM_DEBUG_PORT=9224
 插件平台以 **[非商用许可证（Non-Commercial · All Commercial Rights Reserved）](LICENSE)** 授权：个人与非商业用途免费，**严禁一切形式的商业售卖、付费打包、去署名换皮及未经授权的魔改再分发**，非官方魔改版本不提供售后。每个插件可以自选许可证，并应记录在插件索引的 `license` 字段中（建议使用 SPDX 标识符）。
 
 本项目为非官方项目，与 Antigravity 的制作者没有关联，亦未获其认可或背书，且不包含、不分发任何 Antigravity 官方程序文件。 This project is unofficial, not affiliated with or endorsed by the makers of Antigravity, and does not include or distribute any official Antigravity program files.
+

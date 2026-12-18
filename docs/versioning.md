@@ -2,7 +2,7 @@
 
 平台使用一套版本号，每个插件使用自己的一套版本号。两边都遵循[语义化版本](https://semver.org/lang/zh-CN/) `MAJOR.MINOR.PATCH`。写入索引的 `version` 不带 `v` 前缀，例如 `0.1.0`。标签名在版本号前加 `v`。
 
-平台当前已发布首个公开测试版预发布（Pre-release）：`platform-v2.1.0`（对应 `main` 基线提交 `d9dad3f`）；尚未发布正式稳定版，也尚未发布任何独立插件版本（插件索引 [`index/plugins.json`](../index/plugins.json) 当前仍为空）。
+平台当前公开测试版预发布（Pre-release）为 `platform-v2.1.1`（对应 `main` 最新提交，承接安全加固、2.33.0 兼容与 2026-12-13 许可证切换）；首个公开测试版 `platform-v2.1.0` 发布时对应 `main` 基线提交 `d9dad3f`，该标签于 2026-12-13 为许可证切换重新指向 `b9616e1`。尚未发布正式稳定版，也尚未发布任何独立插件版本（插件索引 [`index/plugins.json`](../index/plugins.json) 当前仍为空）。
 
 ## 版本号与用户数据
 
@@ -28,3 +28,4 @@
 | 插件 | `plugin-<id>-vX.Y.Z`，例如 `plugin-hello-v0.1.0` |
 
 `<id>` 与索引中的 `id` 相同。版本是标签末尾 `-v` 之后的 SemVer。索引里的 `version`、标签和发行包必须是同一个版本。插件 ID 本身不要以 `-v` 加版本号结尾，避免和标签后缀混在一起。
+
