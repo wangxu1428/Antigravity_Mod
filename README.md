@@ -1,5 +1,8 @@
 # Antigravity_Mod (AGM Plugin Platform v2.1.0)
 
+> [!IMPORTANT]
+> **禁止使用 Claude / Claude Code 处理本项目受保护的内容。** 个人使用、第三方 API、自动路由和零留存模式也在限制范围内。违规者立即失去本许可授予的权利。详见 [LICENSE](./LICENSE)。
+
 ![Platform](https://img.shields.io/badge/Platform-v2.1.0-2ea44f?style=flat-square) ![Target](https://img.shields.io/badge/Antigravity%20IDE-2.32.1%20%7C%202.33.0-0969da?style=flat-square) ![License](https://img.shields.io/badge/License-Non--Commercial-orange?style=flat-square) [![CI](https://github.com/wangxu1428/Antigravity_Mod/actions/workflows/test.yml/badge.svg)](https://github.com/wangxu1428/Antigravity_Mod/actions/workflows/test.yml)
 
 > **快速导航**：[安装指南](docs/INSTALL.md) · [v2.1.0 发布说明](docs/RELEASE_NOTES_2.1.0.md) · [架构设计](docs/ARCHITECTURE.md) · [技术白皮书](docs/WHITEPAPER.md) · [插件开发指南](docs/PLUGIN_DEV_GUIDE.md) · [变更记录](CHANGELOG.md) · [贡献说明](CONTRIBUTING.md) · [非商用协议](LICENSE)
