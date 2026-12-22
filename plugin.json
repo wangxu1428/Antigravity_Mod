@@ -1,0 +1,12 @@
+{
+  "name": "agy-zh-workbench",
+  "displayName": "Antigravity 中文工作台",
+  "version": "2.0.0",
+  "description": "零侵入、抗升级的 Antigravity 全功能中文工作台：内置 2.1 万条深度汉化词库、SQLite 近期历史补全、11 套主题皮肤，并完整融合上下文圆环、速度码表、双环额度、Git 分支栏、3D 任务进度、全量用量统计、多账号切号、免 TUN 代理、Office/HTML 预览、SSH/WSL2、WebDAV 同步与第三方子智能体。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "从历史某一轮分支出新会话",
+    "查看当前上下文窗口占用与缓存命中率",
+    "展示本次会话 Token 速度与执行时间线"
+  ]
+}

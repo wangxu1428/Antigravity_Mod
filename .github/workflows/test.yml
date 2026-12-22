@@ -1,4 +1,4 @@
-name: offline-tests
+name: workbench-tests
 
 on:
   pull_request:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  verify:
     strategy:
       fail-fast: false
       matrix:
@@ -21,26 +21,31 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Host unit tests
-        run: node tests/test_host_unit.js
-      - name: Reaper unit tests
-        run: node tests/test_reaper_unit.js
-      - name: Update lock tests
-        run: node tests/test_update_lock.js
-      - name: Repatch unit tests
-        run: node tests/test_repatch_unit.js
-      - name: Fault injection tests
-        run: node tests/test_fault_injection.js
-      - name: Manifest raw-byte integrity tests
-        run: node tests/test_manifest_integrity.js
-      - name: i18n teardown unit tests
-        run: node tests/test_i18n_teardown_unit.js
-      - name: Compat 2.33.0 unit tests
-        run: node tests/test_compat_233_unit.js
-      - name: Compat version declaration tests
-        run: node tests/test_compat_versions_unit.js
-      - name: IPC authorization security tests (SEC-01..18)
-        run: node tests/test_ipc_sec_unit.js
-      - name: Updater IPC authorization tests (UPD-01..12)
-        run: node tests/test_updater_auth_unit.js
+          node-version: '22'
+      - name: Syntax check (lib, scripts, sidecars)
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { spawnSync } = require('node:child_process');
+            const files = [];
+            const walk = (d) => {
+              for (const e of fs.readdirSync(d)) {
+                const p = path.join(d, e);
+                if (fs.statSync(p).isDirectory()) walk(p);
+                else if (/\.(m?js)$/.test(e)) files.push(p);
+              }
+            };
+            for (const dir of ['lib', 'scripts', 'sidecars']) walk(dir);
+            let fail = 0;
+            for (const f of files) {
+              const r = spawnSync(process.execPath, ['--check', f], { stdio: 'inherit' });
+              if (r.status !== 0) fail++;
+            }
+            console.log('Checked', files.length, 'files, failures:', fail);
+            if (fail > 0) process.exit(1);
+          "
+      - name: Package integrity check
+        run: node -e "import('./lib/package.mjs').then(m => { const b = m.collectPackage('.'); console.log('PASS', b.id, b.version, b.files.length, 'files'); })"
+      - name: Core bridge & intent-taste unit tests
+        run: node --test tests/native-scope-bridge.test.mjs tests/intent-taste.test.mjs

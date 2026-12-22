@@ -1,0 +1,27 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "env": {
+    "AGY_ZH_WORKBENCH_VERSION": "2.0.0",
+    "NODE_USE_ENV_PROXY": "0"
+  },
+  "restart_policy": "always",
+  "display_name": "中文工作台",
+  "description": "Antigravity 全功能中文工作台：2.1 万词库深度汉化、SQLite 近期历史补全、11 套主题皮肤、上下文与用量遥测、多账号、代理与 AI 辅助。",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "中文工作台",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "中文工作台"
+      }
+    ]
+  }
+}
